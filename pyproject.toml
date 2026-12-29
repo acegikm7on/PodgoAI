@@ -1,0 +1,61 @@
+[project]
+name = "podgoai"
+dynamic = ["version"]
+description = "Discuss tone with an agent and apply it to a Line 6 POD Go"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "the PodgoAI contributors" }]
+keywords = ["line6", "pod-go", "helix", "guitar", "usb", "midi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "pyusb>=1.2",
+    "msgpack>=1.0",
+    "mcp>=2",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pyloudnorm==0.1.1",
+    "visqol-python[accel]==3.8.0",
+    "sounddevice>=0.4",
+    "pycaw>=20260927; sys_platform == 'win32'",
+    "libusb-package>=1.0.29; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+# PySide6 6.12 on Linux aborts in QListWidgetItem.setData (none_dealloc).
+# Keep the UI on the previous release series until the binding is verified.
+ui = ["PySide6>=6.5,<6.12"]
+dev = ["pytest>=7"]
+# Timbre descriptors and pYIN pitch for relation analysis; without it those sections report librosa_not_installed.
+analysis = ["librosa>=0.10"]
+
+[project.scripts]
+podgoai = "podgoai.mcp:main"
+podgo = "podgoai.cli:main"
+podgo-record = "podgoai.record.gui:main"
+podgo-monitor = "podgoai.monitor.app:main"
+
+[build-system]
+requires = ["setuptools>=61", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools_scm]
+# Versión derivada de los tags git (vX.Y.Z). Sin tag => versión .devN+g<sha>.
+version_scheme = "guess-next-dev"
+local_scheme = "node-and-date"
+fallback_version = "0.0.0"
+
